@@ -36,8 +36,16 @@ function writeTempFile(content: string, prefix: string): string {
 }
 
 async function ensureInstalled(pi: ExtensionAPI, ctx: any): Promise<boolean> {
-  const check = await pi.exec("which", ["agent-browser"], { timeout: 5000 });
+  // Windows does not have `which` unless Pi runs from Git Bash/WSL.
+  // Use the platform resolver, then verify the CLI can run before prompting.
+  const finder = process.platform === "win32" ? "where" : "which";
+  const check = await pi.exec(finder, ["agent-browser"], { timeout: 5000 });
   if (check.code === 0 && check.stdout.trim()) {
+    return true;
+  }
+
+  const runnable = await pi.exec("agent-browser", ["--version"], { timeout: 5000 });
+  if (runnable.code === 0) {
     return true;
   }
 
