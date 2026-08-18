@@ -110,7 +110,9 @@ Tool calls display cleanly in pi's terminal UI:
 | `select <@ref> <value>` | Select a dropdown option | `select @e7 "Option B"` |
 | `press <key>` | Press a keyboard key | `press Enter` |
 | `scroll <dir> [px]` | Scroll the page | `scroll down 500` |
-| `get text\|url\|title [@ref]` | Get page or element info | `get title` |
+| `get text <selector>` | Get text from a CSS selector or `@ref`; use `body` for the full page | `get text body` |
+| `get title` | Get the page title | `get title` |
+| `get url` | Get the current URL | `get url` |
 | `wait <@ref\|ms>` | Wait for element or time | `wait 2000` |
 | `screenshot [--full]` | Take a screenshot (returned inline) | `screenshot --full` |
 | `close` | Close the browser session | `close` |

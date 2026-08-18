@@ -22,7 +22,9 @@ Commands:
   select <@ref> <value> - Select dropdown
   press <key> - Press key (Enter, Tab, etc.)
   scroll <dir> [px] - Scroll (up/down/left/right)
-  get text|url|title [@ref] - Get information
+  get text <selector> - Get element text; use 'get text body' for the full page or an @ref from snapshot
+  get title - Get the page title
+  get url - Get the current URL
   wait <@ref|ms> - Wait for element or time
   screenshot [--full] - Take screenshot (image returned inline)
   close - Close browser
