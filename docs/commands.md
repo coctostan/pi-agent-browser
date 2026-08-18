@@ -47,12 +47,13 @@ Example output:
 
 **Tip:** Always re-snapshot after navigation or interactions — refs change between pages.
 
-### `get text [@ref]`
+### `get text <selector>`
 
-Get the text content of the page or a specific element.
+Get text from a CSS selector or an `@ref` returned by `snapshot -i`. Use `body` to read the full page.
 
 ```
-browser get text          # Full page text
+browser get text body     # Full page text
+browser get text h1       # First-level heading text
 browser get text @e3      # Text of element @e3
 ```
 

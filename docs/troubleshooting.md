@@ -139,11 +139,11 @@ Then start a new pi session.
 
 ## Performance Tips
 
-1. **Minimize snapshots** — Only snapshot when you need `@ref` handles. Use `get text` for reading content.
+1. **Minimize snapshots** — Only snapshot when you need `@ref` handles. Use `get text body` for reading page content.
 
 2. **Close early** — Close the browser as soon as you're done. Chromium uses significant memory.
 
-3. **Use targeted gets** — `get text @e5` is faster and smaller than `get text` for the whole page.
+3. **Use targeted gets** — `get text @e5` is faster and smaller than `get text body` for the whole page.
 
 4. **Avoid full-page screenshots** — `screenshot` (viewport only) is faster than `screenshot --full`.
 
